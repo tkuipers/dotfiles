@@ -137,3 +137,8 @@ if [[ $- == *i* ]] && [ "$(tput cols)" -ge 80 ]; then
 fi
 
 . "$HOME/.local/bin/env"
+
+# Terragrunt provider cache server: each provider version is downloaded once and
+# symlinked into every unit (same mechanism CI uses in ins-internal-services-iac).
+export TG_PROVIDER_CACHE=1
+export TG_PROVIDER_CACHE_DIR="$HOME/.cache/terragrunt/providers"
