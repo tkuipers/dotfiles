@@ -607,7 +607,7 @@ local function startTimers()
     if timersStarted then return end
     timersStarted = true
     hl.timer(breathe, { timeout = 500, type = "repeat" })
-    hl.timer(applyWeather, { timeout = 300000, type = "repeat" })
+    hl.timer(applyWeather, { timeout = 60000, type = "repeat" })
 end
 -- The checker (--verify-config) fires these hooks too, with no monitors and no
 -- event loop, so only start them when there's a screen. If a viewer connects
