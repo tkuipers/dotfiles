@@ -147,6 +147,9 @@ hl.config({
         -- mpv or imv started from a terminal takes the terminal's place until it closes
         enable_swallow = true,
         swallow_regex = "^(alacritty|Alacritty|startup-term|scratchterm)$",
+        -- ...except a terminal running Claude Code (title starts with its status glyph:
+        -- ✳ idle, spinner while working), so Playwright's browser opens as its own tile
+        swallow_exception_regex = "^[^\\x00-\\x7F].*",
         focus_on_activate = false,
     },
     input = {
