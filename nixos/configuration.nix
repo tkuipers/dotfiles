@@ -197,10 +197,9 @@
       inherit pname version src;
       # Without it Electron has no way to show notifications.
       extraPkgs = pkgs: [ pkgs.libnotify ];
-      # On its default X11 path the window never appears.
+      # Stock flags: Electron 44 picks Wayland itself. Until 2026-12-04 it ran with
+      # --ozone-platform=wayland --disable-gpu.
       extraInstallCommands = ''
-        source ${makeWrapper}/nix-support/setup-hook
-        wrapProgram $out/bin/prospect-mail --add-flags "--ozone-platform=wayland --disable-gpu"
         install -Dm444 ${contents}/prospect-mail.desktop $out/share/applications/prospect-mail.desktop
         substituteInPlace $out/share/applications/prospect-mail.desktop --replace-fail 'Exec=AppRun' 'Exec=prospect-mail'
         cp -r ${contents}/usr/share/icons $out/share/icons
