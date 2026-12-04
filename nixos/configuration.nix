@@ -17,7 +17,6 @@
   # Plasma, without a display manager: ww-start-session does its job.
   services.desktopManager.plasma6.enable = true;
   weaselway.session = "custom";
-  weaselway.displays = 2;
   services.displayManager.sddm.enable = false;
 
   # Left out to keep the image under GitHub's 2 GiB limit. Delete a line and
@@ -260,11 +259,8 @@
     mode = "0755";
   };
 
-  # usbipd attaches as root, which starts a root user manager. These would then run
-  # there too, fail on the taken ports and retry forever, setting up the GPU each time.
-  systemd.user.services.weaselwayd-2.unitConfig.ConditionUser = "!root";
   # win-to-clipboard carries the clipboard instead
-  systemd.user.services.weaselwayd.serviceConfig.ExecStart = pkgs.lib.mkForce "${pkgs.weaselwayd}/bin/weaselwayd --follow-client --no-clipboard";
+  systemd.user.services.weaselwayd.serviceConfig.ExecStart = pkgs.lib.mkForce "${pkgs.weaselwayd}/bin/weaselwayd --no-clipboard";
 
   # Teams sees these as "Weaselway" and "Webcam Mic". camera-toggle feeds them.
   systemd.services.weaselway-virtual-camera = {

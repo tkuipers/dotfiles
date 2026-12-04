@@ -65,6 +65,10 @@ ln -fs $SCRIPT_DIR/../home/.config/systemd/user/win-to-clipboard.service $HOME/.
 ln -sfn $SCRIPT_DIR/../home/.config/systemd/user/swaync.service.d $HOME/.config/systemd/user/swaync.service.d
 #link mise
 ln -fs $SCRIPT_DIR/../home/.config/mise/config.toml $HOME/.config/mise/config.toml
+#link global agent rules (Claude Code reads ~/.claude/CLAUDE.md)
+mkdir -p $HOME/.claude
+[ -f "$HOME/.claude/CLAUDE.md" ] && [ ! -L "$HOME/.claude/CLAUDE.md" ] && mv "$HOME/.claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md.backup"
+ln -fs $SCRIPT_DIR/../home/.claude/AGENTS.md $HOME/.claude/CLAUDE.md
 #download wallpapers
 while read -r url; do
     file="$HOME/Pictures/Wallpapers/${url##*/}"

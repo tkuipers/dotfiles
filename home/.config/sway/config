@@ -118,12 +118,10 @@ layer_effects "logout_dialog" {
     blur enable;
 }
 
-# The left monitor is the first viewer, the right one the second. Sizes follow
-# the viewers' windows, so they fit at any desk.
+# The left monitor is the viewer's first window, the right one its second. Sizes follow
+# the windows, so they fit at any desk.
 exec ~/.local/bin/fit-outputs
 
-input "7531:260:Weaselway_pointer" map_to_output Virtual-1
-input "7531:260:Weaselway_pointer_2" map_to_output Virtual-2
 
 output HDMI-A-1 {
     pos 0 0

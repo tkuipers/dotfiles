@@ -1,12 +1,13 @@
-# Starts the Weaselway session and both viewers, then fills its monitor with
-# each: display 1 on the left, display 2 on the right. Safe to run again:
-# it only starts what is missing and puts the windows back.
+# Starts the Weaselway session and the viewer with two windows, one per
+# monitor, then fills its monitor with each: Virtual-1 on the left, Virtual-2
+# on the right. Safe to run again: it only starts what is missing and puts the
+# windows back.
 
 $ErrorActionPreference = "Stop"
 # The shortcut hides this window, so this is the only trace of a failed start.
 Start-Transcript -Path "$env:TEMP\weaselway-launch.log" -Force | Out-Null
 $distro = "Weaselway"
-$ports = @{ 1 = 3389; 2 = 3390 }
+$windowCount = 2
 
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type @'
@@ -45,15 +46,20 @@ public static class WeaselwayWindows {
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
     [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr hwnd, int cmd);
     [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int w, int h, uint flags);
-    public static IntPtr Find(uint wanted) {
-        IntPtr found = IntPtr.Zero;
+    [StructLayout(LayoutKind.Sequential)] struct Rect { public int Left, Top, Right, Bottom; }
+    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr hwnd, out Rect rect);
+    // The viewer's visible windows, left to right as they are now: it opens
+    // them side by side in monitor order, and once placed they keep it.
+    public static IntPtr[] FindAll(uint wanted) {
+        var found = new List<IntPtr>();
         EnumWindows((hwnd, param) => {
             uint pid;
             GetWindowThreadProcessId(hwnd, out pid);
-            if (pid == wanted && IsWindowVisible(hwnd)) { found = hwnd; return false; }
+            if (pid == wanted && IsWindowVisible(hwnd)) found.Add(hwnd);
             return true;
         }, IntPtr.Zero);
-        return found;
+        found.Sort((a, b) => { Rect ra, rb; GetWindowRect(a, out ra); GetWindowRect(b, out rb); return ra.Left.CompareTo(rb.Left); });
+        return found.ToArray();
     }
     // The whole monitor, not maximized: that would stop at the taskbar.
     public static void Fill(IntPtr hwnd, int x, int y, int width, int height) {
@@ -64,13 +70,13 @@ public static class WeaselwayWindows {
 }
 '@
 
-function Get-ViewerPid([int]$port) {
+function Get-ViewerPid {
     # WMI can fail for a moment while Windows and WSL start. That must not end
-    # the launch with only one viewer up, so give it a few tries.
+    # the launch without the viewer, so give it a few tries.
     for ($try = 0; $try -lt 5; $try++) {
         try {
             $viewer = Get-CimInstance Win32_Process -Filter "Name = 'sdl-freerdp.exe'" |
-                Where-Object { $_.CommandLine -match ":$port(\s|`"|$)" } |
+                Where-Object { $_.CommandLine -match "vsock://" } |
                 Select-Object -First 1
             if ($viewer) { return [uint32]$viewer.ProcessId }
             return $null
@@ -95,14 +101,11 @@ if ($try -eq 75) { Write-Warning "Weaselway still says '$state' after 150 s; sta
 
 & wsl.exe -d $distro -- bash -lc "systemctl is-active --quiet weaselway-session || ww-start-session"
 
-function Start-Viewer([int]$display) {
-    $arguments = if ($display -eq 1) { "" } else { "--display $display " }
-    & wsl.exe -d $distro -- bash -lc "ww-start-viewer $arguments-decorations -grab-keyboard +auto-reconnect"
+function Start-Viewer {
+    & wsl.exe -d $distro -- bash -lc "ww-start-viewer /sdl-windows:$windowCount -decorations -grab-keyboard +auto-reconnect"
 }
 
-foreach ($display in 1, 2) {
-    if (-not (Get-ViewerPid $ports[$display])) { Start-Viewer $display }
-}
+if (-not (Get-ViewerPid)) { Start-Viewer }
 
 # Keeps the Windows taskbars hidden.
 Start-Process powershell.exe -WindowStyle Hidden -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "`"$PSScriptRoot\Weaselway-Taskbar.ps1`""
@@ -114,28 +117,29 @@ Start-Sleep -Seconds 1
 $screens = @([System.Windows.Forms.Screen]::AllScreens)
 if ($screens.Count -gt 2) { $screens = @($screens | Where-Object { -not $_.Primary }) }
 $screens = @($screens | Sort-Object { $_.Bounds.X })
-foreach ($display in 1, 2) {
-    $hwnd = [IntPtr]::Zero
-    for ($i = 0; $i -lt 60 -and $hwnd -eq [IntPtr]::Zero; $i++) {
-        $viewerPid = Get-ViewerPid $ports[$display]
-        if ($viewerPid) {
-            $hwnd = [WeaselwayWindows]::Find($viewerPid)
-        } elseif ($i % 10 -eq 9) {
-            # A viewer started right after the session can exit without a word.
-            Start-Viewer $display
-        }
-        if ($hwnd -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 500 }
+
+# The viewer opens its windows one after the other; wait until all are up.
+$windows = @()
+for ($i = 0; $i -lt 60 -and $windows.Count -lt $windowCount; $i++) {
+    $viewerPid = Get-ViewerPid
+    if ($viewerPid) {
+        $windows = @([WeaselwayWindows]::FindAll($viewerPid))
+    } elseif ($i % 10 -eq 9) {
+        # A viewer started right after the session can exit without a word.
+        Start-Viewer
     }
-    # One viewer's trouble must not leave the other one unplaced.
-    if ($hwnd -eq [IntPtr]::Zero) {
-        Write-Warning "No window for the viewer of display $display"
-        continue
-    }
-    $screen = $screens[[Math]::Min($display - 1, $screens.Count - 1)]
+    if ($windows.Count -lt $windowCount) { Start-Sleep -Milliseconds 500 }
+}
+if ($windows.Count -lt $windowCount) {
+    Write-Warning "The viewer shows $($windows.Count) of $windowCount windows"
+}
+# One window's trouble must not leave the other one unplaced.
+for ($n = 0; $n -lt $windows.Count; $n++) {
+    $screen = $screens[[Math]::Min($n, $screens.Count - 1)]
     try {
-        [WeaselwayWindows]::Fill($hwnd, $screen.Bounds.X, $screen.Bounds.Y, $screen.Bounds.Width, $screen.Bounds.Height)
-        [WeaselwayWindows]::SetAppId($hwnd, "Tkuipers.Weaselway")
+        [WeaselwayWindows]::Fill($windows[$n], $screen.Bounds.X, $screen.Bounds.Y, $screen.Bounds.Width, $screen.Bounds.Height)
+        [WeaselwayWindows]::SetAppId($windows[$n], "Tkuipers.Weaselway")
     } catch {
-        Write-Warning "Could not place the viewer of display ${display}: $_"
+        Write-Warning "Could not place viewer window $($n + 1): $_"
     }
 }

@@ -2,7 +2,7 @@
 # weaselway's lock, so the patched packages match the binary cache.
 # `sudo nix flake update --flake /etc/nixos` moves to the newest weaselway.
 {
-  inputs.weaselway.url = "github:tkuipers/weaselway/two-displays";
+  inputs.weaselway.url = "github:tkuipers/weaselway/upstream-multimon";
   # Only for packages the pinned nixpkgs is too old for (see `unstable` in configuration.nix).
   inputs.nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 

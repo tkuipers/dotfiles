@@ -17,14 +17,12 @@ local mod = "ALT"
 local term = "alacritty"
 
 ---- Monitors ----
--- The left monitor is the first viewer, the right one the second. Weaselway's
--- Hyprland follows each viewer's window size by itself.
+-- The left monitor is the viewer's first window, the right one its second. Weaselway's
+-- Hyprland follows each window's size by itself.
 hl.monitor({ output = "Virtual-1", mode = "preferred", position = "0x0", scale = 1 })
 hl.monitor({ output = "Virtual-2", mode = "preferred", position = "auto-right", scale = 1 })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
-hl.device({ name = "weaselway-pointer", output = "Virtual-1" })
-hl.device({ name = "weaselway-pointer-2", output = "Virtual-2" })
 
 hl.env("XCURSOR_THEME", theme.cursor or "phinger-cursors-dark")
 hl.env("XCURSOR_SIZE", "24")

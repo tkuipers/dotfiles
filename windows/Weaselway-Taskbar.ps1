@@ -2,7 +2,7 @@
 # with the mouse on the bottom edge. Hold a Windows key with the mouse there, or
 # have the Linux power menu open (it leaves a flag file here), to bring them back;
 # they go again once the mouse leaves and focus is back on Linux. Auto-hide stays
-# off: it fights all of this, and Start-Weaselway.ps1 sizes the viewers to the
+# off: it fights all of this, and Start-Weaselway.ps1 sizes the viewer windows to the
 # whole monitor instead. With no viewer running the taskbars behave normally, so
 # a dead session never strands the desktop.
 # Started by Start-Weaselway.ps1. Safe to run again: only one copy stays.

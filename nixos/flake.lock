@@ -11,16 +11,15 @@
         "wsl-kernel": "wsl-kernel"
       },
       "locked": {
-        "lastModified": 1796046249,
-        "narHash": "sha256-jURAmWMxCwzc59r9+X+dNiC8EMVQXWa/u9NJifm42HA=",
-        "owner": "tkuipers",
+        "lastModified": 1796376522,
+        "narHash": "sha256-gkKvnuFxjbXYE5BJDQ5ZLvFd5R5tQkodJCWtB+1M5rU=",
+        "owner": "weaselway",
         "repo": "dxgdrm",
-        "rev": "264e3f9e0a06f68eaadbe9db9442bd0a8728f2d6",
+        "rev": "5e9a8d58b1ea5bb974609b3b21c238df7d2b288a",
         "type": "github"
       },
       "original": {
-        "owner": "tkuipers",
-        "ref": "two-displays",
+        "owner": "weaselway",
         "repo": "dxgdrm",
         "type": "github"
       }
@@ -49,10 +48,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796024326,
-        "narHash": "sha256-S+TOTmXO+V1yMbsFppv18PgqsEy63RA+WlfgD2gIVT8=",
+        "lastModified": 1796357746,
+        "narHash": "sha256-bFdUk8dF+UkeM8aXKaoT6ax8Dj8RhtU7bH5thuGBMac=",
         "ref": "main",
-        "rev": "43fcdb3c3f20ba066c9eaa3496136fa64f1aaf7b",
+        "rev": "9de7d16026431f335d14851e7321b5a9169d8049",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/weaselway/freerdp"
@@ -165,16 +164,16 @@
         "nixpkgs-unstable": "nixpkgs-unstable_2"
       },
       "locked": {
-        "lastModified": 1796046521,
-        "narHash": "sha256-N7DTmNP1SmkBp/9lQcoJZSAO/AcRKtumDyQVNL3xDF0=",
+        "lastModified": 1796393099,
+        "narHash": "sha256-0lC5TVHGcYSG+GB3jhlmRW8BFS+zvb0EC+dLKRxmcvE=",
         "owner": "tkuipers",
         "repo": "weaselway",
-        "rev": "6dc5f9119b3235c247cb96f5afaf7a5e53ee7ba9",
+        "rev": "42978662b5f8b15ead3d10a8d16759c19936c129",
         "type": "github"
       },
       "original": {
         "owner": "tkuipers",
-        "ref": "two-displays",
+        "ref": "upstream-multimon",
         "repo": "weaselway",
         "type": "github"
       }
