@@ -11,11 +11,11 @@
         "wsl-kernel": "wsl-kernel"
       },
       "locked": {
-        "lastModified": 1796376522,
-        "narHash": "sha256-gkKvnuFxjbXYE5BJDQ5ZLvFd5R5tQkodJCWtB+1M5rU=",
+        "lastModified": 1796474379,
+        "narHash": "sha256-sqDYchdFZNNdexiDwOIy9J/MlRcfPXz13VyvYWhVRMQ=",
         "owner": "weaselway",
         "repo": "dxgdrm",
-        "rev": "5e9a8d58b1ea5bb974609b3b21c238df7d2b288a",
+        "rev": "04104593ca073c3692e13c83977596fc51bab6a8",
         "type": "github"
       },
       "original": {
@@ -48,10 +48,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796357746,
-        "narHash": "sha256-bFdUk8dF+UkeM8aXKaoT6ax8Dj8RhtU7bH5thuGBMac=",
+        "lastModified": 1796629295,
+        "narHash": "sha256-8zh1m3DwTznfZbiefwK6P1yHZVisk5RmojiaVW378a0=",
         "ref": "main",
-        "rev": "9de7d16026431f335d14851e7321b5a9169d8049",
+        "rev": "d0ebdb692ef11767b2ba9e1fd4b18a87405aa628",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/weaselway/freerdp"
@@ -135,11 +135,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795370043,
-        "narHash": "sha256-s/0jq8usZtLVOolYBwmyUmd3JsfAu7w3FU+a0dgMqSY=",
+        "lastModified": 1796214477,
+        "narHash": "sha256-3bA0YD6HvigPzB3zsjIM2Q7KxflxFDV/+CqQG3n7F08=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0dc498bfe49baeb18b0f9891e800b53bb2603193",
+        "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
         "type": "github"
       },
       "original": {
@@ -164,11 +164,11 @@
         "nixpkgs-unstable": "nixpkgs-unstable_2"
       },
       "locked": {
-        "lastModified": 1796393099,
-        "narHash": "sha256-0lC5TVHGcYSG+GB3jhlmRW8BFS+zvb0EC+dLKRxmcvE=",
+        "lastModified": 1796649500,
+        "narHash": "sha256-+N0LV4RWYNbE6ibpDKXg092tqYQuSCiHHBRv4Se6HSA=",
         "owner": "tkuipers",
         "repo": "weaselway",
-        "rev": "42978662b5f8b15ead3d10a8d16759c19936c129",
+        "rev": "58ec79a2ae37bbec4416ed577819864eabed7ecd",
         "type": "github"
       },
       "original": {
