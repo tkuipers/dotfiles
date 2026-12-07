@@ -46,11 +46,11 @@
     swayfx swaybg waybar wofi alacritty wl-clipboard grim slurp xwayland jq libva-utils mesa-demos
     # Floating pill tabs for Hyprland groups (~/.config/quickshell/grouptabs)
     quickshell
-    # GPU rasterization still draws text in the wrong colour on d3d12: tested 2026-12-07 in a
-    # clean profile, the URL host and infobar text came out yellow with stock flags and right
-    # with this one (theme or no theme). Dropped 2026-12-04 on the bet Mesa had fixed it; it
-    # hadn't. --ozone-platform=wayland stays off: Chromium picks Wayland itself now.
-    (brave.override { commandLineArgs = "--disable-gpu-rasterization"; })
+    # Stock flags. Until 2026-12-04 it ran with --disable-gpu-rasterization, which hid text
+    # drawn in the wrong colour: Intel's WSL D3D12 driver misplaces the blend constant. The
+    # weaselway Mesa fork works around that itself (d3d12: blend with a constant through
+    # dual-source), so if text goes yellow again, check that Mesa still carries it.
+    brave
     # The compositor is sway unless ~/.config/weaselway/session names another (hyprland
     # or mango). `session-switch` picks one for the next start only. If anything but
     # sway quits within a minute of starting, the session carries on in sway.
