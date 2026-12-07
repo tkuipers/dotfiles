@@ -164,11 +164,11 @@
         "nixpkgs-unstable": "nixpkgs-unstable_2"
       },
       "locked": {
-        "lastModified": 1796649500,
-        "narHash": "sha256-+N0LV4RWYNbE6ibpDKXg092tqYQuSCiHHBRv4Se6HSA=",
+        "lastModified": 1796657493,
+        "narHash": "sha256-diTZREFw24lrWvbh3xwUBbLF4CTur8pkbOps1OeVaqA=",
         "owner": "tkuipers",
         "repo": "weaselway",
-        "rev": "58ec79a2ae37bbec4416ed577819864eabed7ecd",
+        "rev": "ae03627503b2e0563b11795f11bd9497f63dad77",
         "type": "github"
       },
       "original": {
