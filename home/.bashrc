@@ -142,3 +142,7 @@ fi
 # symlinked into every unit (same mechanism CI uses in ins-internal-services-iac).
 export TG_PROVIDER_CACHE=1
 export TG_PROVIDER_CACHE_DIR="$HOME/.cache/terragrunt/providers"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/nixos/.local/bin:$PATH"

@@ -102,7 +102,14 @@ if ($try -eq 75) { Write-Warning "Weaselway still says '$state' after 150 s; sta
 & wsl.exe -d $distro -- bash -lc "systemctl is-active --quiet weaselway-session || ww-start-session"
 
 function Start-Viewer {
-    & wsl.exe -d $distro -- bash -lc "ww-start-viewer /sdl-windows:$windowCount -decorations -grab-keyboard +auto-reconnect"
+    # The viewer's stdout dies with this wsl.exe, so FreeRDP also logs to a
+    # Windows file (one per start) to keep the reason for any disconnect.
+    # ~/.config/weaselway/viewer.env, if there, can export WEASELWAY_VIEWER to
+    # run another build of the viewer.
+    $logDir = "$env:LOCALAPPDATA\Weaselway\logs"
+    New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+    $logName = "viewer-$(Get-Date -Format yyyyMMdd-HHmmss).log"
+    & wsl.exe -d $distro -- bash -lc "export WLOG_APPENDER=FILE WLOG_FILEAPPENDER_OUTPUT_FILE_PATH='$logDir' WLOG_FILEAPPENDER_OUTPUT_FILE_NAME='$logName' WSLENV=`"`$WSLENV:WLOG_APPENDER:WLOG_FILEAPPENDER_OUTPUT_FILE_PATH:WLOG_FILEAPPENDER_OUTPUT_FILE_NAME`"; [ -f ~/.config/weaselway/viewer.env ] && . ~/.config/weaselway/viewer.env; ww-start-viewer /sdl-windows:$windowCount -decorations -grab-keyboard +auto-reconnect"
 }
 
 if (-not (Get-ViewerPid)) { Start-Viewer }
